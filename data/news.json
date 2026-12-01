@@ -1206,5 +1206,79 @@
     },
     "summarizedBy": "ai",
     "reviewed": false
+  },
+  {
+    "id": "1850460853003599",
+    "source": "official",
+    "title": "ROB RUN: Update",
+    "url": "https://store.steampowered.com/news/app/4262460/view/1850460853003599",
+    "publishedAt": "2026-12-01T14:10:32.000Z",
+    "gameVersion": "2026-11-20",
+    "summaryJa": {
+      "headline": "不正対策を強化し新サーバーを追加、赤ヒューズや配信者モードも更新",
+      "impact": "制限付きサーバーに入るには、刑務所の期間500年以上または課金額17.99ドル以上が必要です。また、TPM 2.0とSecure Bootを有効にする必要があります。通常サーバーのプレイヤーとは出会いません。",
+      "points": [
+        {
+          "type": "new",
+          "target": "制限付きサーバー (restricted servers)",
+          "text": "大量作成アカウントを制限する別サーバーを追加。参加条件は刑務所500年以上か課金額17.99ドル以上",
+          "field": "参加条件",
+          "after": "刑務所500年以上 または 課金額17.99ドル以上"
+        },
+        {
+          "type": "change",
+          "target": "Anti-Cheat",
+          "text": "不正対策の技術的な変更を実施。ハードウェアBANを含めテスト・改善を継続中"
+        },
+        {
+          "type": "fix",
+          "target": "プレイヤーの通報",
+          "text": "通報が送信されない問題を修正"
+        },
+        {
+          "type": "change",
+          "target": "City マッチメイキング",
+          "text": "ワイプ経過がより近いサーバーのプレイヤーとマッチング。序盤でも都市で全アイテムを見つけられる"
+        },
+        {
+          "type": "new",
+          "target": "red fuse",
+          "text": "保護性能が強化された赤いヒューズを追加。ドロップ率は低く、ルート品としてのみ入手可能"
+        },
+        {
+          "type": "new",
+          "target": "Streamer Mode",
+          "text": "拠点データの非表示範囲を拡大。OBS StudioとStreamlabs Desktopとの連携を試験的に追加"
+        },
+        {
+          "type": "change",
+          "target": "接続",
+          "text": "接続まわりをいくつか改善"
+        },
+        {
+          "type": "fix",
+          "target": "ビジュアル・サウンド",
+          "text": "ビジュアルと音声の不具合を修正し、ローカライズを調整"
+        }
+      ]
+    },
+    "tags": [
+      "サーバー",
+      "UI",
+      "バグ修正",
+      "その他"
+    ],
+    "changeTypes": [
+      "new",
+      "change",
+      "fix"
+    ],
+    "flags": {
+      "wipe": false,
+      "server": true,
+      "maintenance": false
+    },
+    "summarizedBy": "ai",
+    "reviewed": false
   }
 ]
