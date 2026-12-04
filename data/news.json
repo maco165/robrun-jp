@@ -1280,5 +1280,94 @@
     },
     "summarizedBy": "ai",
     "reviewed": false
+  },
+  {
+    "id": "1851095567578528",
+    "source": "official",
+    "title": "Update",
+    "url": "https://store.steampowered.com/news/app/4262460/view/1851095567578528",
+    "publishedAt": "2026-12-04T15:03:19.000Z",
+    "gameVersion": "2026-11-20",
+    "summaryJa": {
+      "headline": "刑期の累計に上限追加、拠点の表示やボイスなど小規模アップデート",
+      "impact": "対策強化を優先しているため大型アップデートは遅れ、当面は小規模な更新が続く。刑期の累計上限、拠点オーナー名の表示、隠れている間のボイスチャットが変わる。",
+      "points": [
+        {
+          "type": "change",
+          "target": "刑務所 (Jail)",
+          "text": "1サーバーでの刑期の累計に上限を設定。1日40年の上限は変わらず",
+          "field": "1サーバーでの累計刑期",
+          "after": "合計40年まで"
+        },
+        {
+          "type": "new",
+          "target": "Seasoned servers",
+          "text": "TPM 2.0 や Secure Boot のエラーを検出した場合、入室時に詳しい案内を表示"
+        },
+        {
+          "type": "change",
+          "target": "拠点 (Settlement)",
+          "text": "拠点オーナーのニックネームを、本人・パーティ・クランメンバー以外には非表示に"
+        },
+        {
+          "type": "change",
+          "target": "ボイスチャット",
+          "text": "ワードローブやゴミ箱などに隠れている間は、ボイスチャットで会話できないように"
+        },
+        {
+          "type": "change",
+          "target": "車両と キャラクターの衝突",
+          "text": "車両とキャラクターの衝突処理を調整"
+        },
+        {
+          "type": "fix",
+          "target": "土地区画の Mesh Fence",
+          "text": "土地区画上の Mesh Fence の不具合を修正"
+        },
+        {
+          "type": "change",
+          "target": "アンチチート",
+          "text": "アンチチートシステムの技術的な改善を実施"
+        },
+        {
+          "type": "buff",
+          "target": "接続",
+          "text": "接続性能を改善"
+        },
+        {
+          "type": "change",
+          "target": "ゲーム設定 (画質)",
+          "text": "ゲーム設定の画質の最低値を引き上げ",
+          "field": "画質設定の最低値"
+        },
+        {
+          "type": "fix",
+          "target": "ビジュアル・ローカライズ",
+          "text": "複数のビジュアル上の不具合を修正し、ローカライズを更新"
+        }
+      ]
+    },
+    "tags": [
+      "刑務所",
+      "サーバー",
+      "拠点",
+      "車両",
+      "UI",
+      "バグ修正",
+      "その他"
+    ],
+    "changeTypes": [
+      "change",
+      "new",
+      "fix",
+      "buff"
+    ],
+    "flags": {
+      "wipe": false,
+      "server": false,
+      "maintenance": false
+    },
+    "summarizedBy": "ai",
+    "reviewed": false
   }
 ]
