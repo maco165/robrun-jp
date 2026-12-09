@@ -1,7 +1,7 @@
 // 記事は @news から読む。@news は既定で data/news.json、e2e では ROBRUN_NEWS の見本 (tests/fixtures/news.json) を指す (vite.config.ts)
 import news from '@news';
 import schedule from '../../data/schedule.json';
-import versions from '../../data/versions.json';
+import versions from '@versions';
 import { isOlder, latestVersion, type Version } from './versions';
 import type { Article, Schedule } from './types';
 
