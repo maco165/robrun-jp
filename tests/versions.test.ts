@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { PLAYTEST, isOlder, latestVersion, newVersionId, versionAt, type Version } from '../src/lib/versions.ts';
 
-const VERSIONS: Version[] = JSON.parse(readFileSync(new URL('../data/versions.json', import.meta.url), 'utf8')).versions;
+const VERSIONS: Version[] = JSON.parse(readFileSync(new URL('./fixtures/versions.json', import.meta.url), 'utf8')).versions;
 
 test('公開の時点で最新の版を返す', () => {
   assert.equal(versionAt('2026-11-18T10:00:00+09:00', VERSIONS), '2026-11-17');

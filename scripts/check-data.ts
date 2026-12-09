@@ -3,7 +3,7 @@
 //   リンク集 (data/links.json): URL の形・重複・載せないサイト (src/lib/links.ts)
 //   攻略 (data/guide.json): 節の id・項目の出典と出所の種類 (公式か攻略サイトか)・本文の長さ・基にした版 (src/lib/guide.ts)
 //   記事 (data/news.json): id の重複・版 (gameVersion) の有無・一覧に無い版・公式の記事の版が公開の時点の版と合うか
-// 使い方: tsx scripts/check-data.ts [--news <記事の JSON>] (既定は data/news.json)
+// 使い方: tsx scripts/check-data.ts [--news <記事の JSON>] [--versions <版の一覧>] (既定は data/news.json・data/versions.json)
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { checkGuide, type Guide } from '../src/lib/guide.ts';
@@ -73,9 +73,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const i = process.argv.indexOf('--news');
   const newsPath = i > 0 ? process.argv[i + 1] : 'data/news.json';
   const news = JSON.parse(readFileSync(newsPath, 'utf8')) as NewsItem[];
-  const versions = (JSON.parse(readFileSync('data/versions.json', 'utf8')) as { versions: Version[] }).versions;
+  const vi = process.argv.indexOf('--versions');
+  const versionsPath = vi > 0 ? process.argv[vi + 1] : 'data/versions.json';
+  const versions = (JSON.parse(readFileSync(versionsPath, 'utf8')) as { versions: Version[] }).versions;
   const guide = JSON.parse(readFileSync('data/guide.json', 'utf8')) as Guide;
-  const ng = [...checkData(news, versions), ...checkGuide(guide, new Set([PLAYTEST, ...versions.map((v) => v.id)]))];
+  const ng = [...checkData(news, versions), ...checkGuide(guide, new Set([PLAYTEST, ...(JSON.parse(readFileSync('data/versions.json', 'utf8')) as { versions: Version[] }).versions.map((v) => v.id)]))  /* 攻略は本番のデータなので、--versions によらず本番の版の一覧で見る */];
   ng.push(...checkGear(JSON.parse(readFileSync('data/gear.json', 'utf8')) as Gear));
   ng.push(...checkSens(JSON.parse(readFileSync('data/sensitivity.json', 'utf8')) as SensData));
   ng.push(...checkLinks(JSON.parse(readFileSync('data/links.json', 'utf8')) as Links));

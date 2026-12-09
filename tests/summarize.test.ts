@@ -1,3 +1,4 @@
+import { isPatchNote as isPatch } from '../src/lib/summary.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -10,7 +11,7 @@ import type { Version } from '../src/lib/versions.ts';
 import { checkNews } from '../scripts/check-news.ts';
 import { checkData } from '../scripts/check-data.ts';
 
-const VERSIONS: Version[] = JSON.parse(readFileSync('data/versions.json', 'utf8')).versions;
+const VERSIONS: Version[] = JSON.parse(readFileSync('tests/fixtures/versions.json', 'utf8')).versions;
 const MOCK: Record<string, Summary> = JSON.parse(readFileSync('tests/fixtures/summary-mock.json', 'utf8'));
 const item = (gid: string, title: string, publishedAt: string, tags: string[] = []): InboxItem => ({
   gid, title, url: `https://store.steampowered.com/news/app/4262460/view/${gid}`, publishedAt, author: '', tags, contents: '',
@@ -82,7 +83,7 @@ function setup(items: InboxItem[]) {
   const p = { inbox: path.join(dir, 'inbox.json'), news: path.join(dir, 'news.json'), versions: path.join(dir, 'versions.json'), skipped: path.join(dir, 'skipped.json'), dir };
   writeFileSync(p.inbox, JSON.stringify(items));
   writeFileSync(p.news, '[]');
-  copyFileSync('data/versions.json', p.versions);
+  copyFileSync('tests/fixtures/versions.json', p.versions);
   return p;
 }
 // 本物の claude を呼ばないよう、既定で偽の CLI (tests/fixtures/fake-claude.mjs) を指す
@@ -224,4 +225,10 @@ test('CLI の道: 渡す引数は、ツールなし・設定と MCP を読まな
   assert.equal(schema.properties.points.maxItems, 12);
   // claude の CLI は "$schema" (draft 2020-12) を読めずに止まるので、渡さない
   assert.equal('$schema' in schema, false);
+});
+
+test('版を足すお知らせの題: Patch Notes と、題がそのままの Update・ROB RUN: Update・Hotfix。告知は足さない', () => {
+  const t = (title: string) => isPatch({ title, tags: [] });
+  for (const x of ['Patch Notes', 'Update', 'ROB RUN: Update', 'Hotfix', ' update ']) assert.equal(t(x), true, x);
+  for (const x of ['Anti-Cheat Measures and Servers', 'STEAM AWARDS', 'Update on server issues', 'Winter Update is coming', 'Steam Awards: 3 Days to Nominate!']) assert.equal(t(x), false, x);
 });

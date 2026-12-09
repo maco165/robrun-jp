@@ -25,8 +25,12 @@ export const SummarySchema = z.object({
 export type Summary = z.infer<typeof SummarySchema>;
 
 /** パッチノートか (題が Patch Notes か、Steam のタグに patchnotes)。パッチノートは新しい版を作る */
+/**
+ * 版を足すお知らせか。題が「Patch Notes」を含むもののほか、題がそのまま「Update」「ROB RUN: Update」「Hotfix」のもの
+ * (12/01・12/04 の公式の更新はこの題で、Patch Notes の語が無かった)。告知まで版にしないよう、Update は題の完全一致に限る
+ */
 export function isPatchNote(item: Pick<InboxItem, 'title' | 'tags'>): boolean {
-  return /patch\s*notes?/i.test(item.title) || item.tags.includes('patchnotes');
+  return /patch\s*notes?/i.test(item.title) || /^\s*(rob\s*run\s*:\s*)?(update|hot\s*fix)\s*$/i.test(item.title) || item.tags.includes('patchnotes');
 }
 
 /** 公式の記事を組み立てる。パッチノートで、いまの最新より新しければ版を 1 つ作って返す */

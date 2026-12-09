@@ -4,12 +4,14 @@ import { readFileSync } from 'node:fs';
 import { checkData } from '../scripts/check-data.ts';
 import type { Version } from '../src/lib/versions.ts';
 
-const VERSIONS: Version[] = JSON.parse(readFileSync(new URL('../data/versions.json', import.meta.url), 'utf8')).versions;
+// 版の一覧の見本 (版が増えても揺れないよう凍結した写し)。本番のデータは本番の版の一覧で確かめる
+const VERSIONS: Version[] = JSON.parse(readFileSync(new URL('./fixtures/versions.json', import.meta.url), 'utf8')).versions;
+const REAL: Version[] = JSON.parse(readFileSync(new URL('../data/versions.json', import.meta.url), 'utf8')).versions;
 const FIXTURE = JSON.parse(readFileSync(new URL('./fixtures/news.json', import.meta.url), 'utf8'));
 const ok = { id: 'a1', source: 'official', publishedAt: '2026-11-21T09:00:00Z', gameVersion: '2026-11-20' };
 
 test('本番のデータと見本は NG が無い', () => {
-  assert.deepEqual(checkData(JSON.parse(readFileSync(new URL('../data/news.json', import.meta.url), 'utf8')), VERSIONS), []);
+  assert.deepEqual(checkData(JSON.parse(readFileSync(new URL('../data/news.json', import.meta.url), 'utf8')), REAL), []);
   assert.deepEqual(checkData(FIXTURE, VERSIONS), []);
 });
 

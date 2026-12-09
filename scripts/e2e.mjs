@@ -18,11 +18,11 @@ import { readFileSync } from 'node:fs';
 const guide = JSON.parse(readFileSync('data/guide.json', 'utf8'));
 const gear = JSON.parse(readFileSync('data/gear.json', 'utf8'));
 const links = JSON.parse(readFileSync('data/links.json', 'utf8'));
-const versions = JSON.parse(readFileSync('data/versions.json', 'utf8')).versions;
+const versions = JSON.parse(readFileSync('tests/fixtures/versions.json', 'utf8')).versions;
 const OUT = 'dist-e2e';
 const PORT = 4400 + Math.floor(Math.random() * 400);
 const BASE = `http://localhost:${PORT}/robrun-jp/`;
-const env = { ...process.env, ROBRUN_NEWS: 'tests/fixtures/news.json', ROBRUN_OUT: OUT };
+const env = { ...process.env, ROBRUN_NEWS: 'tests/fixtures/news.json', ROBRUN_VERSIONS: 'tests/fixtures/versions.json', ROBRUN_OUT: OUT };
 
 const built = spawnSync('npm', ['run', 'build'], { env, stdio: ['ignore', 'ignore', 'inherit'] });
 if (built.status !== 0) {
