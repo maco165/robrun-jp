@@ -1369,5 +1369,78 @@
     },
     "summarizedBy": "ai",
     "reviewed": false
+  },
+  {
+    "id": "1851729137113431",
+    "source": "official",
+    "title": "Update",
+    "url": "https://store.steampowered.com/news/app/4262460/view/1851729137113431",
+    "publishedAt": "2026-12-10T07:49:06.000Z",
+    "gameVersion": "2026-12-10",
+    "summaryJa": {
+      "headline": "実験的アップデート：ソロモード追加と警察・指名手配の調整",
+      "impact": "パーティを組まないプレイヤー向けの一時的な Solo モードが追加されます。警察の人数や指名手配の条件も変わるため、プレイ感が変わる可能性があります。",
+      "points": [
+        {
+          "type": "new",
+          "target": "Solo mode (city)",
+          "text": "パーティを組めないソロ専用の一時的なモードを追加。ソロボーナスは無効で、警察は3人になる。Mixed mode でも遊べる。"
+        },
+        {
+          "type": "buff",
+          "target": "Mixed mode (Solo bonus)",
+          "text": "ソロプレイヤーは最初から Notoriety レベル5 で開始する。",
+          "field": "Notoriety 開始レベル",
+          "after": "5"
+        },
+        {
+          "type": "nerf",
+          "target": "Mixed mode (cops)",
+          "text": "Mixed mode での警察の人数を5人に増加。",
+          "field": "警察の人数",
+          "after": "5"
+        },
+        {
+          "type": "nerf",
+          "target": "Cop gear refill",
+          "text": "警察の装備補充時間を2秒増加。",
+          "field": "装備補充時間",
+          "after": "+2 seconds"
+        },
+        {
+          "type": "buff",
+          "target": "Cop flashbang",
+          "text": "警察が持つフラッシュバンの数を減らした。"
+        },
+        {
+          "type": "change",
+          "target": "Most Wanted status",
+          "text": "指名手配の発動しきい値を引き上げ。NPCを3体倒せば素早く得られる点は同じだが、その前に一般プレイヤーをより多く倒せるようになった。"
+        },
+        {
+          "type": "fix",
+          "target": "anti-cheat",
+          "text": "アンチチートの技術的な改善を実施。"
+        }
+      ]
+    },
+    "tags": [
+      "警察",
+      "その他"
+    ],
+    "changeTypes": [
+      "new",
+      "buff",
+      "nerf",
+      "change",
+      "fix"
+    ],
+    "flags": {
+      "wipe": false,
+      "server": false,
+      "maintenance": false
+    },
+    "summarizedBy": "ai",
+    "reviewed": false
   }
 ]

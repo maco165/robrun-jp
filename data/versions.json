@@ -40,6 +40,14 @@
       "title": "Update",
       "sourceId": "1851095567578528",
       "sourceUrl": "https://store.steampowered.com/news/app/4262460/view/1851095567578528"
+    },
+    {
+      "id": "2026-12-10",
+      "kind": "patch",
+      "releasedAt": "2026-12-10T16:49:06+09:00",
+      "title": "Update",
+      "sourceId": "1851729137113431",
+      "sourceUrl": "https://store.steampowered.com/news/app/4262460/view/1851729137113431"
     }
   ]
 }
