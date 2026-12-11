@@ -48,6 +48,14 @@
       "title": "Update",
       "sourceId": "1851729137113431",
       "sourceUrl": "https://store.steampowered.com/news/app/4262460/view/1851729137113431"
+    },
+    {
+      "id": "2026-12-11",
+      "kind": "patch",
+      "releasedAt": "2026-12-11T20:39:44+09:00",
+      "title": "Hotfix",
+      "sourceId": "1851729137119017",
+      "sourceUrl": "https://store.steampowered.com/news/app/4262460/view/1851729137119017"
     }
   ]
 }

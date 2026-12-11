@@ -1442,5 +1442,43 @@
     },
     "summarizedBy": "ai",
     "reviewed": false
+  },
+  {
+    "id": "1851729137119017",
+    "source": "official",
+    "title": "Hotfix",
+    "url": "https://store.steampowered.com/news/app/4262460/view/1851729137119017",
+    "publishedAt": "2026-12-11T11:39:44.000Z",
+    "gameVersion": "2026-12-11",
+    "summaryJa": {
+      "headline": "街のマッチング条件を調整し、ワイプ時期が大きく違うサーバー同士の遭遇を減らす",
+      "impact": "ワイプ時期が大きく異なるサーバーのプレイヤーと街で出会う機会が減ります。Mixed モードでは警察が4人戻ります。",
+      "points": [
+        {
+          "type": "change",
+          "target": "City matchmaking",
+          "text": "ワイプ時期が大きく違うサーバー同士の遭遇を減らすようルールを調整"
+        },
+        {
+          "type": "change",
+          "target": "Mixed mode",
+          "text": "警察を4人復帰"
+        }
+      ]
+    },
+    "tags": [
+      "サーバー",
+      "警察"
+    ],
+    "changeTypes": [
+      "change"
+    ],
+    "flags": {
+      "wipe": false,
+      "server": false,
+      "maintenance": false
+    },
+    "summarizedBy": "ai",
+    "reviewed": false
   }
 ]
