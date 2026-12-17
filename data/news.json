@@ -1480,5 +1480,43 @@
     },
     "summarizedBy": "ai",
     "reviewed": false
+  },
+  {
+    "id": "1852363463732181",
+    "source": "official",
+    "title": "ROB RUN is a Steam Awards 2026 Finalist!",
+    "url": "https://store.steampowered.com/news/app/4262460/view/1852363463732181",
+    "publishedAt": "2026-12-17T18:02:43.000Z",
+    "gameVersion": "2026-12-11",
+    "summaryJa": {
+      "headline": "ROB RUN が Steam Awards 2026 のファイナリストに選出、投票受付中",
+      "impact": "ゲーム内の変更はありません。Steam Awards の投票ページで「Defies Description」部門の ROB RUN に投票できます。",
+      "points": [
+        {
+          "type": "new",
+          "target": "Steam Awards 2026 投票",
+          "text": "「Defies Description」部門で ROB RUN に投票できる"
+        },
+        {
+          "type": "change",
+          "target": "投票締め切り",
+          "text": "1月2日 10:00 AM PT / 1:00 PM ET / 18:00 GMT / 19:00 CET"
+        }
+      ]
+    },
+    "tags": [
+      "イベント"
+    ],
+    "changeTypes": [
+      "new",
+      "change"
+    ],
+    "flags": {
+      "wipe": false,
+      "server": false,
+      "maintenance": false
+    },
+    "summarizedBy": "ai",
+    "reviewed": false
   }
 ]
