@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "gid": "1852363463732181",
+    "status": "failing",
+    "attempts": 1,
+    "lastError": "claude の CLI が失敗しました (success): You've hit your 5-hour limit · resets 5:10am (Asia/Tokyo)",
+    "at": "2026-12-17T18:13:12.058Z"
+  }
+]
