@@ -1561,5 +1561,107 @@
     },
     "summarizedBy": "ai",
     "reviewed": false
+  },
+  {
+    "id": "1852363463737177",
+    "source": "official",
+    "title": "Update",
+    "url": "https://store.steampowered.com/news/app/4262460/view/1852363463737177",
+    "publishedAt": "2026-12-18T13:37:41.000Z",
+    "gameVersion": "2026-12-18",
+    "summaryJa": {
+      "headline": "クリスマス記念アップデート：ギフトボックスや装飾車両を追加",
+      "impact": "ギフトボックスや高レアリティのアイテムが手に入るようになります。標準パトカーの座席は2つに減り、レイドブロック中の降伏ルールも変わります。",
+      "points": [
+        {
+          "type": "new",
+          "target": "Locations",
+          "text": "クリスマスの装飾と、ギフトボックス風の新しいカーゴを追加"
+        },
+        {
+          "type": "new",
+          "target": "Skin pack",
+          "text": "ホリデーテーマのスキンパックを追加"
+        },
+        {
+          "type": "new",
+          "target": "Gift box / loot items",
+          "text": "開封できるギフトボックスがloot として出現。高レアリティのアイテムも追加（インベントリで開けられるものを含む）"
+        },
+        {
+          "type": "buff",
+          "target": "Valuable Cargo event",
+          "text": "イベント中、通常のカーゴの代わりに非常に価値の高いカーゴが出る可能性が追加"
+        },
+        {
+          "type": "new",
+          "target": "Decorative vehicles",
+          "text": "街に装飾用の車両をランダムに配置（試験的導入）"
+        },
+        {
+          "type": "nerf",
+          "target": "Standard police car",
+          "text": "標準パトカーの座席数を減らす",
+          "field": "プレイヤーの座席数",
+          "before": "4",
+          "after": "2"
+        },
+        {
+          "type": "change",
+          "target": "Consumable carriers",
+          "text": "医療品、アーマープレート、グレネードを持っている時の移動速度を調整"
+        },
+        {
+          "type": "change",
+          "target": "Trader purchases / connection unlocks",
+          "text": "支払い方法を現金か銀行口座から選べるように。併用も可能"
+        },
+        {
+          "type": "new",
+          "target": "Barbed wire (damage zone)",
+          "text": "フェンスの有刺鉄線などダメージゾールを追加。拠点に設置するには専用のフェンスモジュールが必要"
+        },
+        {
+          "type": "nerf",
+          "target": "Eviction Right",
+          "text": "交換で再入手できるようになったが、必要なデコーダーが増加。立ち退き処理の時間も延長"
+        },
+        {
+          "type": "change",
+          "target": "Surrender to feds",
+          "text": "レイドブロック中に降伏すると拠点の中身がlootとして落ちる可能性があり、その価値は刑期に含まれない。警告も表示"
+        },
+        {
+          "type": "buff",
+          "target": "Raid block",
+          "text": "レイドブロック中は、価値の高いインベントリアイテムを破壊できないように制限"
+        }
+      ]
+    },
+    "tags": [
+      "その他",
+      "イベント",
+      "車両",
+      "警察",
+      "刑務所",
+      "拠点",
+      "強盗",
+      "金策",
+      "UI",
+      "バグ修正"
+    ],
+    "changeTypes": [
+      "new",
+      "buff",
+      "nerf",
+      "change"
+    ],
+    "flags": {
+      "wipe": false,
+      "server": false,
+      "maintenance": false
+    },
+    "summarizedBy": "ai",
+    "reviewed": false
   }
 ]
