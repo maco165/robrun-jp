@@ -1663,5 +1663,106 @@
     },
     "summarizedBy": "ai",
     "reviewed": false
+  },
+  {
+    "id": "1852363463774556",
+    "source": "official",
+    "title": "Small Update",
+    "url": "https://store.steampowered.com/news/app/4262460/view/1852363463774556",
+    "publishedAt": "2026-12-29T12:37:41.000Z",
+    "gameVersion": "2026-12-29",
+    "summaryJa": {
+      "headline": "警察の報酬を大幅増、郵便送信と新カスタマイズ契約を追加",
+      "impact": "警察は強盗の阻止や生け捕り逮捕で得られる報酬が増え、強盗側にとっては不利な変更です。郵便送信や新しいカスタマイズ契約も追加されました。",
+      "points": [
+        {
+          "type": "new",
+          "target": "Customization",
+          "text": "Sicario・DeBank・Coach契約を追加。シーズン通貨を貯めて契約ごとの無料アイテムを解放。プレミアムパスで化粧品も解放可能"
+        },
+        {
+          "type": "new",
+          "target": "Mail",
+          "text": "拠点外のメールボックスから他プレイヤーに郵便を送信可能。送料は添付品の価値で変動。懲役5年以上のみ送信可"
+        },
+        {
+          "type": "new",
+          "target": "Mail",
+          "text": "添付なしは7日、添付ありは2時間で期限切れ。期限切れや自首の場合、郵便と中身は削除"
+        },
+        {
+          "type": "new",
+          "target": "Crosshair",
+          "text": "腰撃ち（hip-fire）用のクロスヘアのカスタマイズを追加"
+        },
+        {
+          "type": "new",
+          "target": "Voice chat",
+          "text": "ボイスチャットを素早くON/OFFできるホットキーを追加"
+        },
+        {
+          "type": "new",
+          "target": "Kill feed (cop radio)",
+          "text": "Streamer Mode中に警察無線のキルフィードを非表示にできるオプションを追加"
+        },
+        {
+          "type": "change",
+          "target": "Plot / Settlement Title",
+          "text": "空きがない状態で購入する場合、購入前に警告を表示"
+        },
+        {
+          "type": "change",
+          "target": "Cop payouts (heist stop)",
+          "text": "強盗阻止や後処理（金庫を閉じる、ドリル撤去、ガラスカッター没収など）の報酬を大幅増加。報酬は近くの警察で分配",
+          "field": "金庫クローズの基本報酬",
+          "after": "100,000"
+        },
+        {
+          "type": "change",
+          "target": "Cop arrest payout",
+          "text": "取り分を増加。犯罪者を生け捕りで逮捕するメリットがさらに増加",
+          "field": "逮捕時の報酬（強盗の装備・バッグ内容物の価値に対する取り分）"
+        },
+        {
+          "type": "buff",
+          "target": "Main menu logout timer (base owners)",
+          "text": "レイド中ブロック状態で拠点内にいる場合、拠点オーナーのログアウトタイマーを10分に",
+          "field": "ログアウトタイマー",
+          "after": "10 minutes"
+        },
+        {
+          "type": "fix",
+          "target": "Vehicles",
+          "text": "物理演算を最適化し、衝突と車両からの降車に関する複数の不具合を修正"
+        },
+        {
+          "type": "fix",
+          "target": "その他",
+          "text": "その他の不具合修正と改善を実施"
+        }
+      ]
+    },
+    "tags": [
+      "警察",
+      "強盗",
+      "その他",
+      "UI",
+      "拠点",
+      "車両",
+      "バグ修正"
+    ],
+    "changeTypes": [
+      "new",
+      "change",
+      "buff",
+      "fix"
+    ],
+    "flags": {
+      "wipe": false,
+      "server": false,
+      "maintenance": false
+    },
+    "summarizedBy": "ai",
+    "reviewed": false
   }
 ]
