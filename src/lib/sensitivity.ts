@@ -33,6 +33,19 @@ export function sensForCm(cm: number, yaw: number, dpi: number): number {
   return (360 * 2.54) / (yaw * dpi * cm);
 }
 
+/** 振り向きの数え方。1 周 (360 度) と、真後ろを向く (180 度) のどちらの意味でも使われる */
+export type TurnDeg = 360 | 180;
+
+/** deg 度回るのに cm 動かす人の、1 周 (360 度) の距離 */
+export function cm360FromTurn(cm: number, deg: TurnDeg): number {
+  return (cm * 360) / deg;
+}
+
+/** 1 周が cm の人が、deg 度回るのに動かす距離 */
+export function turnFromCm360(cm: number, deg: TurnDeg): number {
+  return (cm * deg) / 360;
+}
+
 /** 入力が計算に使える正の有限の数か */
 export function positive(...xs: (number | null | undefined)[]): boolean {
   return xs.every((x) => typeof x === 'number' && Number.isFinite(x) && x > 0);
