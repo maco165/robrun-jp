@@ -199,6 +199,33 @@ try {
         await page.waitForTimeout(200);
         const after = (await main.textContent()) ?? '';
         if (!after.includes('0.213') || after.includes('0.427')) fails.push(`${p.path} @${w}: ROB RUN の DPI 1600 で 0.213 にならない`);
+        // 振り向き: CS2 2・800 DPI は 1 周 26.0 cm、真後ろまで 13.0 cm
+        const expect = async (what, ...want) => {
+          await page.waitForTimeout(200);
+          const text = (await main.textContent()) ?? '';
+          for (const x of want) if (!text.includes(x)) fails.push(`${p.path} @${w}: ${what} で「${x}」が出ない`);
+        };
+        await expect('CS2 の感度 2', '360° 26 cm', '180° 13 cm');
+        // cm から: 360° で 40 cm・1600 DPI は 0.139、同じ 40 cm を 180° と読むと 1 周 80 cm で 0.069
+        await page.getByRole('radio', { name: '振り向き (cm)', exact: true }).click();
+        await expect('振り向き 360° 40 cm', '0.139', '360° 40 cm', '180° 20 cm');
+        await page.getByRole('radio', { name: /^180°/ }).click();
+        await expect('振り向き 180° 40 cm', '0.069', '360° 80 cm', '180° 40 cm');
+        // ROB RUN を元に選ぶと、いまの設定の cm が出る (感度 2・800 DPI は 5.5 cm)
+        await page.getByRole('radio', { name: 'ゲームの感度', exact: true }).click();
+        await page.getByRole('button', { name: /^元のゲーム/ }).click();
+        // 一覧が開く動きの途中で押すと、下の要素に当たって閉じる。開き切るのを待つ
+        await page.waitForTimeout(500);
+        await page.getByRole('option', { name: /^ROB RUN/ }).click();
+        await expect('元が ROB RUN', '360° 5.5 cm', '180° 2.8 cm');
+        // 上限ちょうど (感度 1・同じ DPI) は、計算の端数で「上限を超えます」と出さない
+        await rrDpi.fill('800');
+        await rrDpi.press('Enter');
+        const rrSens = page.getByLabel('ROB RUN の感度').first();
+        await rrSens.fill('1');
+        await rrSens.press('Enter');
+        await expect('ROB RUN の感度 1', '360° 11.1 cm');
+        if (((await main.textContent()) ?? '').includes('を超えます')) fails.push(`${p.path} @${w}: 上限ちょうどの感度 1 で、上限を超えると出る`);
       }
       if (p.links) {
         for (const e of links.groups.flatMap((g) => g.items)) {

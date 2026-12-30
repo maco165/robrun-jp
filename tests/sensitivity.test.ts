@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cm360, convertSens, positive, sensForCm, yawFromMeasure } from '../src/lib/sensitivity.ts';
+import { cm360, cm360FromTurn, convertSens, positive, sensForCm, turnFromCm360, yawFromMeasure } from '../src/lib/sensitivity.ts';
 
 const close = (a: number, b: number, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} ≈ ${b}`);
 
@@ -23,6 +23,13 @@ test('DPI を変えると感度は逆比で変わる', () => {
 
 test('測った振り向きから yaw を逆算すると、元の yaw に戻る', () => {
   close(yawFromMeasure(1.5, 1600, cm360(0.05, 1.5, 1600)), 0.05);
+});
+
+test('振り向き: 180 度で 20 cm は 1 周 40 cm。360 度はそのままで、往復で元に戻る', () => {
+  close(cm360FromTurn(20, 180), 40);
+  close(cm360FromTurn(40, 360), 40);
+  close(turnFromCm360(40, 180), 20);
+  close(turnFromCm360(40, 360), 40);
 });
 
 test('positive は 0・負・NaN・null を弾く', () => {
